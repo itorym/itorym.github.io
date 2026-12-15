@@ -707,15 +707,24 @@
   .academic-result .academic-entry-meta {
     color: var(--academic-meta-color);
   }
+  .academic-bibliography.publications .bibliography .author,
+  .academic-talks .academic-result .academic-entry-authors,
+  .academic-talks .academic-result .academic-talk-description {
+    color: var(--global-text-color);
+  }
   .academic-bibliography.publications .bibliography .periodical em,
   .academic-result :is(.academic-talk-event, .academic-entry-venue-name) {
     color: var(--global-text-color);
     font-style: normal;
     font-weight: 500;
   }
-  .academic-bibliography.publications .bibliography .academic-acceptance-value {
+  .academic-bibliography.publications .bibliography .academic-acceptance-value,
+  .academic-talks .academic-result .academic-talk-description {
     display: block;
     font-size: 0.85rem;
+  }
+  .academic-talks .academic-result .academic-talk-description {
+    margin-top: 0;
   }
   .academic-result :is(.academic-entry-meta, .links):empty,
   .academic-result .links:not(:has(a)),
