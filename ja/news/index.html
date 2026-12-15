@@ -269,9 +269,15 @@
   .academic-publications .academic-bibliography.publications .bibliography .author {
     color: var(--global-text-color);
   }
-  .academic-talks .academic-talk-event {
+  .academic-talks .academic-talk-event,
+  .academic-talks .academic-talk-description,
+  .academic-publications .academic-bibliography.publications .bibliography .periodical {
     color: color-mix(in srgb, var(--global-text-color) 75%, var(--academic-surface));
     font-style: normal;
+  }
+  .academic-talks .academic-talk-speaker {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
   }
   .academic-publications .academic-bibliography.publications .bibliography .periodical em {
     color: inherit;
@@ -279,8 +285,6 @@
   }
   .academic-publications .academic-bibliography.publications .bibliography .periodical {
     margin-top: 0.3rem;
-    color: color-mix(in srgb, var(--global-text-color) 62%, var(--academic-surface));
-    font-style: normal;
   }
   .academic-publications .academic-bibliography.publications .bibliography .periodical:empty {
     display: none;
