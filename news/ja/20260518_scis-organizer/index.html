@@ -21,7 +21,9 @@
         letter-spacing: -0.025em;
       }
       
-      html:lang(ja) .container[role="main"] .post-title,
+      html:lang(ja) .container[role="main"] .post-title {
+        letter-spacing: 0.025em;
+      }
       html:lang(ja) .academic-content .academic-section-heading h2,
       html:lang(ja) .cv > .card > .card-title,
       html:lang(ja) .cv > a.anchor + .card > .card-title {
@@ -77,7 +79,7 @@
       border-radius: 99px;
       color: var(--global-text-color);
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.25;
       text-decoration: none;
       white-space: nowrap;
@@ -85,7 +87,6 @@
     #navbar .language-switch-option.is-current {
       background: color-mix(in srgb, var(--global-theme-color) 22%, var(--global-bg-color));
       color: var(--global-theme-color);
-      font-weight: 700;
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--global-theme-color) 30%, transparent);
     }
     #navbar a.language-switch-option:hover {
@@ -97,10 +98,17 @@
       outline-offset: 2px;
     }
     @media (min-width: 576px) and (max-width: 767.98px) {
-      @media (max-width: 575.98px) {
+      #navbar .language-switch-item {
+        margin-inline-start: 0.375rem;
+        padding-inline-start: 0.5rem;
+      }
+      #navbar .language-switch-option {
+        padding-inline: 0.5rem;
+      }
+    }
+    @media (max-width: 575.98px) {
       #navbar .language-switch-item {
         align-self: flex-start;
-        flex-wrap: wrap;
         margin: 0.5rem 0 0;
         padding: 0.85rem 0 0.5rem;
         border-left: 0;

@@ -25,7 +25,9 @@
           font-weight: 600;
         }
       
-      html:lang(ja) .container[role="main"] .post-title,
+      html:lang(ja) .container[role="main"] .post-title {
+        letter-spacing: 0.025em;
+      }
       html:lang(ja) .academic-content .academic-section-heading h2,
       html:lang(ja) .cv > .card > .card-title,
       html:lang(ja) .cv > a.anchor + .card > .card-title {
@@ -81,7 +83,7 @@
       border-radius: 99px;
       color: var(--global-text-color);
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.25;
       text-decoration: none;
       white-space: nowrap;
@@ -89,7 +91,6 @@
     #navbar .language-switch-option.is-current {
       background: color-mix(in srgb, var(--global-theme-color) 22%, var(--global-bg-color));
       color: var(--global-theme-color);
-      font-weight: 700;
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--global-theme-color) 30%, transparent);
     }
     #navbar a.language-switch-option:hover {
@@ -101,10 +102,17 @@
       outline-offset: 2px;
     }
     @media (min-width: 576px) and (max-width: 767.98px) {
-      @media (max-width: 575.98px) {
+      #navbar .language-switch-item {
+        margin-inline-start: 0.375rem;
+        padding-inline-start: 0.5rem;
+      }
+      #navbar .language-switch-option {
+        padding-inline: 0.5rem;
+      }
+    }
+    @media (max-width: 575.98px) {
       #navbar .language-switch-item {
         align-self: flex-start;
-        flex-wrap: wrap;
         margin: 0.5rem 0 0;
         padding: 0.85rem 0 0.5rem;
         border-left: 0;
@@ -330,21 +338,7 @@
     box-sizing: border-box;
   }
 </style> <style>
-    /* Keep the existing sidebar TOC above the content on phones, as on CV. */
-    @media (max-width: 576px) {
-      #toc-sidebar {
-        visibility: visible;
-        height: auto;
-        position: static;
-        margin-bottom: 1.5rem;
-      }
-    }
-    .academic-content .academic-section-heading h2[id] {
-      scroll-margin-top: 90px;
-    }
-  </style> <style>
-  /* Scoped enhancement for the Publications and Activities pages.
-   Uses al-folio theme colors, including dark/light mode. */
+  /* Shared styling for the academic pages. */
   .academic-content {
     --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
     --academic-surface: color-mix(in srgb, var(--global-bg-color, #111820) 88%, var(--global-text-color, #ecf0f4) 12%);
@@ -394,139 +388,6 @@
     padding: 0.25rem 0.6rem;
     font-size: 0.74rem;
     opacity: 0.76;
-  }
-  /* Publications and Talks share card and link styles. */
-  .academic-publications .academic-bibliography .bibliography {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .academic-publications .academic-bibliography .bibliography > li,
-  .academic-talks .academic-talk-card {
-    list-style: none;
-    margin: 0 0 0.85rem;
-    padding: var(--academic-card-padding);
-    border: 1px solid var(--academic-card-border-color);
-    border-radius: var(--academic-card-radius);
-    background: var(--academic-surface);
-    transition: border-color 0.2s ease;
-  }
-  .academic-publications .academic-bibliography .bibliography > li:hover,
-  .academic-talks .academic-talk-card:hover {
-    border-color: var(--academic-card-hover-border-color);
-  }
-  .academic-publications .academic-bibliography .bibliography > li:focus-within,
-  .academic-talks .academic-talk-card:focus-within {
-    border-color: var(--academic-card-hover-border-color);
-  }
-  .academic-publications .academic-bibliography h2,
-  .academic-publications .academic-bibliography h3 {
-    margin: 1.2rem 0 0.7rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--academic-accent);
-  }
-  .academic-publications .academic-bibliography.publications h2.bibliography {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin: 1.75rem 0 0.85rem;
-    padding: 0;
-    border: 0;
-    color: var(--academic-accent);
-    font-size: 0.85rem;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.06em;
-    line-height: 1.5;
-    text-align: start;
-  }
-  .academic-publications .academic-bibliography.publications h2.bibliography:first-child {
-    margin-top: 0;
-  }
-  .academic-publications .academic-bibliography.publications h2.bibliography::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--academic-line);
-  }
-  .academic-publications .academic-bibliography .title,
-  .academic-talks .academic-talk-card .title {
-    font-weight: 600;
-    line-height: 1.5;
-  }
-  .academic-talks .academic-talk-card {
-    min-width: 0;
-  }
-  .academic-talks .academic-talk-card p {
-    margin: 0.2rem 0;
-  }
-  .academic-talks .academic-talk-card .title {
-    margin: 0 0 0.3rem;
-  }
-  .academic-talks .academic-talk-detail {
-    font-size: 0.9rem;
-    color: var(--global-text-color);
-  }
-  /* Give titles priority while keeping bibliography details readable in either theme. */
-  .academic-publications .academic-bibliography.publications {
-    margin-top: 0;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .title {
-    margin-bottom: 0.45rem;
-    font-size: 1.05rem;
-    font-weight: 650;
-    line-height: 1.55;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .author,
-  .academic-publications .academic-bibliography.publications .bibliography .periodical {
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .author {
-    color: var(--global-text-color);
-  }
-  .academic-talks .academic-talk-event,
-  .academic-talks .academic-talk-description,
-  .academic-publications .academic-bibliography.publications .bibliography .periodical {
-    color: color-mix(in srgb, var(--global-text-color) 75%, var(--academic-surface));
-    font-style: normal;
-  }
-  .academic-talks .academic-talk-speaker {
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .periodical em {
-    color: inherit;
-    font-style: inherit;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .periodical {
-    margin-top: 0.3rem;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .periodical:empty {
-    display: none;
-  }
-  html:lang(ja) .academic-publications .academic-bibliography.publications .bibliography .title,
-  html:lang(ja) .academic-publications .academic-bibliography.publications .bibliography .author,
-  html:lang(ja) .academic-publications .academic-bibliography.publications .bibliography .periodical,
-  html:lang(ja) .academic-talks .academic-talk-card p {
-    line-height: 1.8;
-  }
-  .academic-publications .academic-bibliography.publications .bibliography .academic-acceptance-value {
-    display: block;
-    margin-top: 0.25rem;
-    color: inherit;
-    font-size: 0.8rem;
-  }
-  /* Fill the unused right-hand columns while retaining the card's inner padding. */
-  @media (min-width: 576px) {
-    .academic-publications .academic-bibliography .bibliography > li > .row > .col-sm-8,
-    .academic-publications .academic-bibliography .bibliography > li > .row > .col-sm-10 {
-      flex: 1 1 0;
-      width: auto;
-      max-width: none;
-      min-width: 0;
-    }
   }
   /* Service cards and award timeline. */
   .academic-content .academic-grid {
@@ -643,13 +504,9 @@
       gap: 0.55rem;
       padding: 0.85rem;
     }
-    .academic-publications .academic-bibliography .bibliography > li,
-    .academic-talks .academic-talk-card {
-      padding: var(--academic-card-padding);
-    }
   }
 </style> <style>
-  /* 2026 unified extension: shared width, Home news cards and Talks. */
+  /* Shared width and Home news cards. */
   :root {
     --academic-max-width: var(--max-content-width, 930px);
   }
@@ -748,6 +605,167 @@
     }
   }
 </style> <style>
+  .academic-content:is(.academic-publications, .academic-talks),
+  .academic-cv-selected {
+    --academic-meta-color: color-mix(in srgb, var(--global-text-color) 78%, var(--global-bg-color));
+    --academic-year-column-width: 4.25rem;
+    --academic-venue-column-width: 7.25rem;
+    --academic-year-column-gap: 1.25rem;
+  }
+  .academic-bibliography.publications {
+    margin: 0;
+  }
+  .academic-bibliography.publications > h3.bibliography,
+  .academic-talk-list > .academic-talk-year {
+    margin: 0;
+    padding: 0.85rem 0 0;
+    border: 0;
+    color: var(--academic-accent);
+    font-size: 1.02rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .academic-bibliography.publications > ol.bibliography,
+  .academic-talk-list > .academic-talk-year-list {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .academic-bibliography.publications .bibliography > li,
+  .academic-result {
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--academic-line);
+    overflow-wrap: anywhere;
+  }
+  .academic-bibliography.publications .bibliography > li > .row,
+  .academic-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin-inline: 0;
+  }
+  .academic-bibliography.publications .bibliography .row > .abbr,
+  .academic-result-venue {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .academic-bibliography.publications .bibliography .row > .abbr:not(:has(*)) {
+    display: none;
+  }
+  /* Use the same filled venue badge as the CV selections. */
+  .academic-bibliography.publications .bibliography .abbr .academic-venue-badge,
+  .academic-result .academic-venue-badge {
+    box-sizing: border-box;
+    display: inline-block;
+    min-width: min(100%, 6.5rem);
+    max-width: 100%;
+    margin: 0;
+    padding: 0.25em 0.4em;
+    border-radius: 0.25rem;
+    background-color: var(--global-theme-color);
+    color: var(--global-card-bg-color) !important;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    text-decoration: none;
+  }
+  .academic-bibliography.publications .bibliography .abbr .academic-venue-badge a {
+    color: inherit;
+  }
+  .academic-bibliography.publications .bibliography > li > .row > [id],
+  .academic-result-body {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding-inline: 0;
+    scroll-margin-top: var(--academic-toc-offset, 130px);
+  }
+  .academic-bibliography.publications .bibliography .title,
+  .academic-result .title {
+    margin: 0 0 0.3rem;
+    color: var(--global-text-color);
+    font-size: clamp(1rem, 1rem + 0.2vw, 1.13rem);
+    font-weight: 650;
+    line-height: var(--academic-entry-line-height, 1.5);
+  }
+  .academic-bibliography.publications .bibliography :is(.author, .periodical),
+  .academic-result-body p {
+    margin: 0.2rem 0 0;
+    font-size: 0.94rem;
+    line-height: var(--academic-entry-line-height, 1.65);
+  }
+  .academic-bibliography.publications .bibliography .periodical,
+  .academic-result .academic-entry-meta {
+    color: var(--academic-meta-color);
+  }
+  .academic-bibliography.publications .bibliography .periodical em,
+  .academic-result :is(.academic-talk-event, .academic-entry-venue-name) {
+    color: var(--global-text-color);
+    font-style: normal;
+    font-weight: 500;
+  }
+  .academic-bibliography.publications .bibliography .academic-acceptance-value {
+    display: block;
+    font-size: 0.85rem;
+  }
+  .academic-result :is(.academic-entry-meta, .links):empty,
+  .academic-result .links:not(:has(a)),
+  .academic-bibliography.publications .bibliography .periodical:empty,
+  .academic-bibliography.publications .bibliography .links:not(:has(a)) {
+    display: none;
+  }
+  .academic-talk-speaker {
+    text-underline-offset: 0.16em;
+  }
+  :is(.academic-publications, .academic-talks) .academic-muted {
+    color: var(--academic-meta-color);
+    opacity: 1;
+  }
+  html:lang(ja) :is(.academic-publications, .academic-talks, .academic-cv-selected) {
+    --academic-entry-line-height: 1.75;
+  }
+  @media (min-width: 720px) {
+    :is(.academic-publications, .academic-talks) {
+      --academic-entry-line-height: 1.75;
+    }
+    :is(.academic-publications, .academic-talks) .academic-section-heading h2 {
+      line-height: 1.5;
+    }
+    .academic-bibliography.publications,
+    .academic-talk-list:has(> .academic-talk-year) {
+      display: grid;
+      grid-template-columns: var(--academic-year-column-width) minmax(0, 1fr);
+      column-gap: var(--academic-year-column-gap);
+    }
+    .academic-bibliography.publications > ol.bibliography,
+    .academic-talk-list > .academic-talk-year-list {
+      grid-column: 2;
+    }
+    .academic-bibliography.publications > h3.bibliography,
+    .academic-talk-list > .academic-talk-year {
+      padding-top: 1.05rem;
+    }
+    .academic-bibliography.publications .bibliography .row > .abbr,
+    .academic-result-venue {
+      flex-basis: var(--academic-venue-column-width);
+      max-width: var(--academic-venue-column-width);
+      padding-top: 0.08rem;
+    }
+    .academic-bibliography.publications .bibliography .abbr .academic-venue-badge,
+    .academic-result .academic-venue-badge {
+      width: 100%;
+    }
+  }
+</style> <style>
   /* Shared resource badges for Publications, Talks, and CV selections. */
   /* Supplementary panels share a shell; BibTeX retains code typography. */
   .academic-publications .academic-bibliography.publications div.award.hidden,
@@ -811,16 +829,14 @@
     line-height: 1.6;
   }
   .academic-publications .academic-bibliography .links,
-  .academic-talks .academic-talk-card .links,
-  .cv .academic-cv-selected-links {
+  .academic-result .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-top: 0.65rem;
   }
   .academic-publications .academic-bibliography.publications .bibliography .links a.btn,
-  .academic-talks .academic-talk-card .links .btn,
-  .cv .academic-cv-selected-links .btn {
+  .academic-result .links .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -844,22 +860,19 @@
   }
   .academic-publications .academic-bibliography.publications .bibliography .links a.btn:hover,
   .academic-publications .academic-bibliography.publications .bibliography .links a.btn:focus-visible,
-  .academic-talks .academic-talk-card .links .btn:hover,
-  .academic-talks .academic-talk-card .links .btn:focus-visible,
-  .cv .academic-cv-selected-links .btn:hover,
-  .cv .academic-cv-selected-links .btn:focus-visible {
+  .academic-result .links .btn:hover,
+  .academic-result .links .btn:focus-visible {
     border-color: var(--academic-accent, var(--academic-cv-accent));
     background: color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 20%, var(--global-bg-color, #111820));
     color: var(--global-text-color, #ecf0f4);
     text-decoration: none;
   }
   .academic-publications .academic-bibliography.publications .bibliography .links a.btn:focus-visible,
-  .academic-talks .academic-talk-card .links .btn:focus-visible,
-  .cv .academic-cv-selected-links .btn:focus-visible {
+  .academic-result .links .btn:focus-visible {
     outline: 2px solid var(--academic-accent, var(--academic-cv-accent));
     outline-offset: 3px;
   }
-</style> <div class="academic-content academic-talks"> <section class="academic-section" aria-labelledby="talks"> <div class="academic-section-heading"> <div> <p class="academic-eyebrow">01 / TALKS</p> <h2 id="talks">Talks (Peer-reviewed)</h2> </div> <span class="academic-count">3 talks</span> </div> <div class="academic-talk-list"> <article class="academic-talk-card"> <p class="title"> Payload Compromised: Full Key Recovery in Rocket.Chat E2EE </p> <p class="academic-talk-detail"><u class="academic-talk-speaker">Hayato Kimura</u>, Ryoma Ito, Kazuhiko Minematsu, and Takanori Isobe</p> <p class="academic-talk-event"> Black Hat Asia 2026 Briefings </p> <p class="academic-muted"> <time datetime="2026-04-23">Apr 23, 2026</time> </p> <div class="links"> <a class="btn btn-sm z-depth-0" href="https://blackhat.com/asia-26/briefings/schedule/#payload-compromised-full-key-recovery-in-rocketchat-e2ee-50105" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://i.blackhat.com/Asia-26/Presentations/BHAS26-Kimura-Payload-Compromised.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </article> <article class="academic-talk-card"> <p class="title"> Not Sealed: Practical Attacks on Nostr, a Decentralized Censorship-Resistant Protocol </p> <p class="academic-talk-detail"><u class="academic-talk-speaker">Hayato Kimura</u>, Ryoma Ito, Kazuhiko Minematsu, Shogo Shiraki, and Takanori Isobe</p> <p class="academic-talk-event"> Black Hat USA 2025 Briefings </p> <p class="academic-muted"> <time datetime="2025-08-06">Aug 6, 2025</time> </p> <p class="academic-talk-detail academic-talk-description"> Acceptance rate: 8.2% (93/1,143) </p> <div class="links"> <a class="btn btn-sm z-depth-0" href="https://www.blackhat.com/us-25/briefings/schedule/index.html#not-sealed-practical-attacks-on-nostr-a-decentralized-censorship-resistant-protocol-45726" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://i.blackhat.com/BH-USA-25/Presentations/USA-25-Kimura-Not-Sealed-Practical-Attacks-on-Nostr.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </article> <article class="academic-talk-card"> <p class="title"> Key Committing Security of AEZ </p> <p class="academic-talk-detail"><u class="academic-talk-speaker">Yu Long Chen</u>, Antonio Flórez-Gutiérrez, Akiko Inoue, Ryoma Ito, Tetsu Iwata, Kazuhiko Minematsu, Nicky Mouha, Yusuke Naito, Ferdinand Sibleyras, and Yosuke Todo</p> <p class="academic-talk-event"> The Third NIST Workshop on Block Cipher Modes of Operation 2023 </p> <p class="academic-muted"> <time datetime="2023-10-04">Oct 4, 2023</time> </p> <div class="links"> <a class="btn btn-sm z-depth-0" href="https://csrc.nist.gov/Presentations/2023/key-committing-security-of-aez" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://csrc.nist.gov/csrc/media/Presentations/2023/key-committing-security-of-aez/images-media/sess-7-chen-bcm-workshop-2023.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </article> </div> </section> </div> </article> </div> </div> <script>
+</style> <div class="academic-content academic-talks"> <section class="academic-section" aria-labelledby="talks"> <div class="academic-section-heading"> <div> <p class="academic-eyebrow" aria-hidden="true">01 / TALKS</p> <h2 id="talks">Talks (Peer-reviewed)</h2> </div> <span class="academic-count">3 talks</span> </div> <div class="academic-talk-list"> <h3 class="academic-talk-year" data-toc-skip="">2026</h3> <div class="academic-talk-year-list"> <article class="academic-result academic-talk-card" lang="en"> <div class="academic-result-venue"> <span class="badge academic-venue-badge">Black Hat</span> </div> <div class="academic-result-body"> <h4 class="title">Payload Compromised: Full Key Recovery in Rocket.Chat E2EE</h4> <p class="academic-entry-meta academic-entry-authors"><u class="academic-talk-speaker">Hayato Kimura</u>, Ryoma Ito, Kazuhiko Minematsu, and Takanori Isobe</p> <p class="academic-talk-event"> Black Hat Asia 2026 Briefings </p> <p class="academic-entry-meta" lang="en"> <time datetime="2026-04-23">Apr 23, 2026</time> </p> <div class="links" lang="en"> <a class="btn btn-sm z-depth-0" href="https://blackhat.com/asia-26/briefings/schedule/#payload-compromised-full-key-recovery-in-rocketchat-e2ee-50105" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://i.blackhat.com/Asia-26/Presentations/BHAS26-Kimura-Payload-Compromised.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </div> </article> </div> <h3 class="academic-talk-year" data-toc-skip="">2025</h3> <div class="academic-talk-year-list"> <article class="academic-result academic-talk-card" lang="en"> <div class="academic-result-venue"> <span class="badge academic-venue-badge">Black Hat</span> </div> <div class="academic-result-body"> <h4 class="title">Not Sealed: Practical Attacks on Nostr, a Decentralized Censorship-Resistant Protocol</h4> <p class="academic-entry-meta academic-entry-authors"><u class="academic-talk-speaker">Hayato Kimura</u>, Ryoma Ito, Kazuhiko Minematsu, Shogo Shiraki, and Takanori Isobe</p> <p class="academic-talk-event"> Black Hat USA 2025 Briefings </p> <p class="academic-entry-meta" lang="en"> <time datetime="2025-08-06">Aug 6, 2025</time> </p> <p class="academic-entry-meta"> Acceptance rate: 8.2% (93/1,143) </p> <div class="links" lang="en"> <a class="btn btn-sm z-depth-0" href="https://www.blackhat.com/us-25/briefings/schedule/index.html#not-sealed-practical-attacks-on-nostr-a-decentralized-censorship-resistant-protocol-45726" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://i.blackhat.com/BH-USA-25/Presentations/USA-25-Kimura-Not-Sealed-Practical-Attacks-on-Nostr.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </div> </article> </div> <h3 class="academic-talk-year" data-toc-skip="">2023</h3> <div class="academic-talk-year-list"> <article class="academic-result academic-talk-card" lang="en"> <div class="academic-result-venue"> <span class="badge academic-venue-badge">NIST Workshop</span> </div> <div class="academic-result-body"> <h4 class="title">Key Committing Security of AEZ</h4> <p class="academic-entry-meta academic-entry-authors"><u class="academic-talk-speaker">Yu Long Chen</u>, Antonio Flórez-Gutiérrez, Akiko Inoue, Ryoma Ito, Tetsu Iwata, Kazuhiko Minematsu, Nicky Mouha, Yusuke Naito, Ferdinand Sibleyras, and Yosuke Todo</p> <p class="academic-talk-event"> The Third NIST Workshop on Block Cipher Modes of Operation 2023 </p> <p class="academic-entry-meta" lang="en"> <time datetime="2023-10-04">Oct 4, 2023</time> </p> <div class="links" lang="en"> <a class="btn btn-sm z-depth-0" href="https://csrc.nist.gov/Presentations/2023/key-committing-security-of-aez" rel="external nofollow noopener" target="_blank">Website</a> <a class="btn btn-sm z-depth-0" href="https://csrc.nist.gov/csrc/media/Presentations/2023/key-committing-security-of-aez/images-media/sess-7-chen-bcm-workshop-2023.pdf" rel="external nofollow noopener" target="_blank">Slides</a> </div> </div> </article> </div> </div> </section> </div> </article> </div> </div> <script>
   window.alFolio = {
     compatBootstrap: false
   };
