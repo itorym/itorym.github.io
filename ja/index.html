@@ -247,8 +247,9 @@
   .academic-talks .academic-talk-card .title {
     margin: 0 0 0.3rem;
   }
-  .academic-talks .academic-talk-event {
-    font-style: italic;
+  .academic-talks .academic-talk-detail {
+    font-size: 0.9rem;
+    color: var(--global-text-color);
   }
   /* Give titles priority while keeping bibliography details readable in either theme. */
   .academic-publications .academic-bibliography.publications {
@@ -264,7 +265,17 @@
   .academic-publications .academic-bibliography.publications .bibliography .periodical {
     font-size: 0.9rem;
     line-height: 1.65;
-    color: color-mix(in srgb, var(--global-text-color) 85%, var(--global-bg-color));
+  }
+  .academic-publications .academic-bibliography.publications .bibliography .author {
+    color: var(--global-text-color);
+  }
+  .academic-publications .academic-bibliography.publications .bibliography .periodical,
+  .academic-talks .academic-talk-event {
+    color: color-mix(in srgb, var(--global-text-color) 75%, var(--academic-surface));
+    font-style: normal;
+  }
+  .academic-publications .academic-bibliography.publications .bibliography .periodical em {
+    font-style: inherit;
   }
   .academic-publications .academic-bibliography.publications .bibliography .periodical {
     margin-top: 0.3rem;
