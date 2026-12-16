@@ -854,10 +854,17 @@
   .academic-bibliography.publications {
     margin: 0;
   }
+  :is(.academic-bibliography, .academic-talk-list) {
+    --academic-year-marker-offset: 0.25rem;
+    --academic-year-indent: 1rem;
+  }
   .academic-bibliography.publications > h3.bibliography,
   .academic-talk-list > .academic-talk-year {
+    --academic-year-heading-top: 0rem;
+    --academic-year-marker-center: calc(var(--academic-year-heading-top) + 0.75em);
+    position: relative;
     margin: 0;
-    padding: 0.85rem 0 0;
+    padding: var(--academic-year-heading-top) 0 0 var(--academic-year-indent);
     border: 0;
     color: var(--academic-accent);
     font-size: 1.02rem;
@@ -865,6 +872,18 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
     text-align: start;
+  }
+  .academic-bibliography.publications > h3.bibliography::before,
+  .academic-talk-list > .academic-talk-year::before {
+    position: absolute;
+    inset-block-start: var(--academic-year-marker-center);
+    inset-inline-start: var(--academic-year-marker-offset);
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--academic-accent);
+    transform: translate(-50%, -50%);
+    content: '';
   }
   .academic-bibliography.publications > ol.bibliography,
   .academic-talk-list > .academic-talk-year-list {
@@ -982,27 +1001,10 @@
     --academic-entry-line-height: 1.75;
   }
   @media (width < 720px) {
-    :is(.academic-bibliography, .academic-talk-list) {
-      --academic-year-marker-offset: 0.25rem;
-      --academic-year-indent: 1rem;
-    }
     .academic-bibliography.publications > h3.bibliography,
     .academic-talk-list > .academic-talk-year {
-      position: relative;
-      padding: 0 0 0.35rem var(--academic-year-indent);
+      padding-block-end: 0.35rem;
       letter-spacing: 0.04em;
-    }
-    .academic-bibliography.publications > h3.bibliography::before,
-    .academic-talk-list > .academic-talk-year::before {
-      position: absolute;
-      inset-block-start: 0.75em;
-      inset-inline-start: var(--academic-year-marker-offset);
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 50%;
-      background-color: var(--academic-accent);
-      transform: translate(-50%, -50%);
-      content: '';
     }
     .academic-bibliography.publications > ol.bibliography,
     .academic-talk-list > .academic-talk-year-list {
@@ -1043,7 +1045,18 @@
     }
     .academic-bibliography.publications > h3.bibliography,
     .academic-talk-list > .academic-talk-year {
-      padding-top: 1.05rem;
+      --academic-year-heading-top: 1.05rem;
+      align-self: stretch;
+    }
+    .academic-bibliography.publications > h3.bibliography::after,
+    .academic-talk-list > .academic-talk-year::after {
+      position: absolute;
+      inset-block: calc(var(--academic-year-marker-center) + 0.5rem) 0.5rem;
+      inset-inline-start: var(--academic-year-marker-offset);
+      width: 1px;
+      background-color: color-mix(in srgb, var(--academic-accent) 35%, transparent);
+      transform: translateX(-50%);
+      content: '';
     }
     .academic-bibliography.publications .bibliography .row > .abbr,
     .academic-result-venue {
