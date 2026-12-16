@@ -742,6 +742,49 @@
   html:lang(ja) :is(.academic-publications, .academic-talks, .academic-cv-selected) {
     --academic-entry-line-height: 1.75;
   }
+  @media (width < 720px) {
+    :is(.academic-bibliography, .academic-talk-list) {
+      --academic-year-marker-offset: 0.25rem;
+      --academic-year-indent: 1rem;
+    }
+    .academic-bibliography.publications > h3.bibliography,
+    .academic-talk-list > .academic-talk-year {
+      position: relative;
+      padding: 0 0 0.35rem var(--academic-year-indent);
+      letter-spacing: 0.04em;
+    }
+    .academic-bibliography.publications > h3.bibliography::before,
+    .academic-talk-list > .academic-talk-year::before {
+      position: absolute;
+      inset-block-start: 0.75em;
+      inset-inline-start: var(--academic-year-marker-offset);
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background-color: var(--academic-accent);
+      transform: translate(-50%, -50%);
+      content: '';
+    }
+    .academic-bibliography.publications > ol.bibliography,
+    .academic-talk-list > .academic-talk-year-list {
+      margin-inline-start: var(--academic-year-marker-offset);
+      padding-inline-start: calc(var(--academic-year-indent) - var(--academic-year-marker-offset) - 1px);
+      border-inline-start: 1px solid color-mix(in srgb, var(--academic-accent) 45%, transparent);
+    }
+    .academic-bibliography.publications > ol.bibliography + h3.bibliography,
+    .academic-talk-list > .academic-talk-year-list + .academic-talk-year {
+      margin-block-start: 1.4rem;
+    }
+    .academic-bibliography.publications > ol.bibliography > li:first-child,
+    .academic-talk-year-list > .academic-result:first-child {
+      padding-block-start: 0.35rem;
+    }
+    .academic-bibliography.publications > ol.bibliography > li:last-child,
+    .academic-talk-year-list > .academic-result:last-child {
+      padding-block-end: 0.45rem;
+      border-bottom: 0;
+    }
+  }
   @media (min-width: 720px) {
     :is(.academic-publications, .academic-talks) {
       --academic-entry-line-height: 1.75;
