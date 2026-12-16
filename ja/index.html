@@ -134,8 +134,13 @@
     box-sizing: border-box;
   }
 </style> <style>
+  :is(.academic-content, .cv) {
+    --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
+  }
   :is(.academic-content, .cv) .academic-section {
     margin: 0 0 3.25rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--academic-line);
   }
   :is(.academic-content, .cv) .academic-section-heading {
     display: flex;
@@ -164,7 +169,6 @@
 </style> <style>
   /* Shared styling for the academic pages. */
   .academic-content {
-    --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
     --academic-surface: color-mix(in srgb, var(--global-bg-color, #111820) 88%, var(--global-text-color, #ecf0f4) 12%);
     --academic-accent: var(--global-theme-color, #87b8cb);
     color: var(--global-text-color, inherit);
@@ -611,7 +615,7 @@
     </script> </div> <style>
   /* Scope to the new News timeline; avoid changing Publications and Talks. */
   .academic-news-timeline {
-    --news-line: color-mix(in srgb, var(--global-text-color, #dce4ec) 17%, transparent);
+    --news-line: var(--academic-line, color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent));
     --news-accent: var(--global-theme-color, #87b8cb);
     width: 100%;
     min-width: 0;

@@ -338,8 +338,13 @@
     box-sizing: border-box;
   }
 </style> <style>
+  :is(.academic-content, .cv) {
+    --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
+  }
   :is(.academic-content, .cv) .academic-section {
     margin: 0 0 3.25rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--academic-line);
   }
   :is(.academic-content, .cv) .academic-section-heading {
     display: flex;
@@ -368,7 +373,6 @@
 </style> <style>
   /* Shared styling for the academic pages. */
   .academic-content {
-    --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
     --academic-surface: color-mix(in srgb, var(--global-bg-color, #111820) 88%, var(--global-text-color, #ecf0f4) 12%);
     --academic-accent: var(--global-theme-color, #87b8cb);
     color: var(--global-text-color, inherit);
@@ -615,9 +619,10 @@
   .academic-bibliography.publications {
     margin: 0;
   }
-  :is(.academic-bibliography, .academic-talk-list) {
+  :is(.academic-bibliography, .academic-talk-list, .academic-cv-year-groups) {
     --academic-year-marker-offset: 0.25rem;
     --academic-year-indent: 1rem;
+    --academic-year-rail: color-mix(in srgb, var(--academic-accent) 35%, transparent);
   }
   .academic-bibliography.publications > h3.bibliography,
   .academic-talk-list > .academic-talk-year,
@@ -629,7 +634,8 @@
     font-variant-numeric: tabular-nums;
   }
   .academic-bibliography.publications > h3.bibliography,
-  .academic-talk-list > .academic-talk-year {
+  .academic-talk-list > .academic-talk-year,
+  .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography) {
     --academic-year-heading-top: 0rem;
     --academic-year-marker-center: calc(var(--academic-year-heading-top) + 0.75em);
     position: relative;
@@ -640,7 +646,8 @@
     text-align: start;
   }
   .academic-bibliography.publications > h3.bibliography::before,
-  .academic-talk-list > .academic-talk-year::before {
+  .academic-talk-list > .academic-talk-year::before,
+  .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography)::before {
     position: absolute;
     inset-block-start: var(--academic-year-marker-center);
     inset-inline-start: var(--academic-year-marker-offset);
@@ -651,9 +658,12 @@
     transform: translate(-50%, -50%);
     content: '';
   }
+  :is(.academic-bibliography.publications, .academic-talk-list, .academic-cv-year-groups)
+    > :is(ol.bibliography, .academic-talk-year-list, .academic-cv-year-list) {
+    min-width: 0;
+  }
   .academic-bibliography.publications > ol.bibliography,
   .academic-talk-list > .academic-talk-year-list {
-    min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -662,8 +672,14 @@
   .academic-result {
     margin: 0;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--academic-line);
     overflow-wrap: anywhere;
+  }
+  /* List dividers separate siblings; the section itself draws the closing line. */
+  :is(.academic-bibliography.publications, .academic-talk-list, .academic-cv-year-groups)
+    > :is(ol.bibliography, .academic-talk-year-list, .academic-cv-year-list):not(:last-child),
+  :is(.academic-bibliography.publications, .academic-cv-year-groups) > ol.bibliography > li:not(:last-child),
+  :is(.academic-talk-year-list, .academic-cv-year-list) > .academic-result:not(:last-child) {
+    border-block-end: 1px solid var(--academic-line);
   }
   .academic-bibliography.publications .bibliography > li > .row,
   .academic-result {
@@ -767,18 +783,29 @@
   }
   @media (width < 720px) {
     .academic-bibliography.publications > h3.bibliography,
-    .academic-talk-list > .academic-talk-year {
+    .academic-talk-list > .academic-talk-year,
+    .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography) {
       padding-block-end: 0.35rem;
       letter-spacing: 0.04em;
     }
-    .academic-bibliography.publications > ol.bibliography,
-    .academic-talk-list > .academic-talk-year-list {
-      margin-inline-start: var(--academic-year-marker-offset);
-      padding-inline-start: calc(var(--academic-year-indent) - var(--academic-year-marker-offset) - 1px);
-      border-inline-start: 1px solid color-mix(in srgb, var(--academic-accent) 45%, transparent);
+    :is(.academic-bibliography.publications, .academic-talk-list, .academic-cv-year-groups)
+      > :is(ol.bibliography, .academic-talk-year-list, .academic-cv-year-list) {
+      position: relative;
+      margin-inline-start: var(--academic-year-indent);
+    }
+    :is(.academic-bibliography.publications, .academic-talk-list, .academic-cv-year-groups)
+      > :is(ol.bibliography, .academic-talk-year-list, .academic-cv-year-list)::before {
+      position: absolute;
+      inset-block: 0 0.5rem;
+      inset-inline-start: calc(var(--academic-year-marker-offset) - var(--academic-year-indent));
+      width: 1px;
+      background-color: var(--academic-year-rail);
+      transform: translateX(-50%);
+      content: '';
     }
     .academic-bibliography.publications > ol.bibliography + h3.bibliography,
-    .academic-talk-list > .academic-talk-year-list + .academic-talk-year {
+    .academic-talk-list > .academic-talk-year-list + .academic-talk-year,
+    .cv .academic-cv-year-groups > :is(.academic-cv-year-list, ol.bibliography) + :is(.academic-cv-year, h4.bibliography) {
       margin-block-start: 1.4rem;
     }
     .academic-bibliography.publications > ol.bibliography > li:first-child,
@@ -788,7 +815,6 @@
     .academic-bibliography.publications > ol.bibliography > li:last-child,
     .academic-talk-year-list > .academic-result:last-child {
       padding-block-end: 0.45rem;
-      border-bottom: 0;
     }
   }
   @media (min-width: 720px) {
@@ -809,17 +835,19 @@
       grid-column: 2;
     }
     .academic-bibliography.publications > h3.bibliography,
-    .academic-talk-list > .academic-talk-year {
+    .academic-talk-list > .academic-talk-year,
+    .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography) {
       --academic-year-heading-top: 1.05rem;
       align-self: stretch;
     }
     .academic-bibliography.publications > h3.bibliography::after,
-    .academic-talk-list > .academic-talk-year::after {
+    .academic-talk-list > .academic-talk-year::after,
+    .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography)::after {
       position: absolute;
       inset-block: calc(var(--academic-year-marker-center) + 0.5rem) 0.5rem;
       inset-inline-start: var(--academic-year-marker-offset);
       width: 1px;
-      background-color: color-mix(in srgb, var(--academic-accent) 35%, transparent);
+      background-color: var(--academic-year-rail);
       transform: translateX(-50%);
       content: '';
     }
