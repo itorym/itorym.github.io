@@ -338,6 +338,34 @@
     box-sizing: border-box;
   }
 </style> <style>
+  :is(.academic-content, .cv) .academic-section {
+    margin: 0 0 3.25rem;
+  }
+  :is(.academic-content, .cv) .academic-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--academic-line);
+  }
+  :is(.academic-content, .cv) .academic-eyebrow {
+    margin: 0 0 0.4rem;
+    color: var(--academic-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  :is(.academic-content, .cv) .academic-section-heading :is(h2, h3) {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+</style> <style>
   /* Shared styling for the academic pages. */
   .academic-content {
     --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
@@ -353,33 +381,6 @@
     max-width: 44rem;
     opacity: 0.76;
     line-height: 1.75;
-  }
-  .academic-content .academic-section {
-    margin: 0 0 3.25rem;
-  }
-  .academic-content .academic-section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1.15rem;
-    border-bottom: 1px solid var(--academic-line);
-  }
-  .academic-content .academic-eyebrow {
-    margin: 0 0 0.4rem;
-    color: var(--academic-accent);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.4;
-  }
-  .academic-content .academic-section-heading h2 {
-    margin: 0;
-    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
   }
   .academic-content .academic-count {
     flex-shrink: 0;
@@ -608,9 +609,8 @@
   .academic-content:is(.academic-publications, .academic-talks),
   .academic-cv-selected {
     --academic-meta-color: color-mix(in srgb, var(--global-text-color) 78%, var(--global-bg-color));
-    --academic-year-column-width: 4.25rem;
     --academic-venue-column-width: 7.25rem;
-    --academic-year-column-gap: 1.25rem;
+    --academic-list-column-gap: 1.25rem;
   }
   .academic-bibliography.publications {
     margin: 0;
@@ -620,6 +620,15 @@
     --academic-year-indent: 1rem;
   }
   .academic-bibliography.publications > h3.bibliography,
+  .academic-talk-list > .academic-talk-year,
+  .cv .academic-cv-year-groups > :is(.academic-cv-year, h4.bibliography),
+  .cv .academic-section .date-column .badge {
+    color: var(--academic-accent);
+    font-size: 1.02rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .academic-bibliography.publications > h3.bibliography,
   .academic-talk-list > .academic-talk-year {
     --academic-year-heading-top: 0rem;
     --academic-year-marker-center: calc(var(--academic-year-heading-top) + 0.75em);
@@ -627,10 +636,6 @@
     margin: 0;
     padding: var(--academic-year-heading-top) 0 0 var(--academic-year-indent);
     border: 0;
-    color: var(--academic-accent);
-    font-size: 1.02rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
     line-height: 1.5;
     text-align: start;
   }
@@ -677,7 +682,6 @@
   .academic-bibliography.publications .bibliography .row > .abbr:not(:has(*)) {
     display: none;
   }
-  /* Use the same filled venue badge as the CV selections. */
   .academic-bibliography.publications .bibliography .abbr .academic-venue-badge,
   .academic-result .academic-venue-badge {
     box-sizing: border-box;
@@ -797,8 +801,8 @@
     .academic-bibliography.publications,
     .academic-talk-list:has(> .academic-talk-year) {
       display: grid;
-      grid-template-columns: var(--academic-year-column-width) minmax(0, 1fr);
-      column-gap: var(--academic-year-column-gap);
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: var(--academic-list-column-gap);
     }
     .academic-bibliography.publications > ol.bibliography,
     .academic-talk-list > .academic-talk-year-list {
@@ -818,6 +822,10 @@
       background-color: color-mix(in srgb, var(--academic-accent) 35%, transparent);
       transform: translateX(-50%);
       content: '';
+    }
+    .academic-bibliography.publications .bibliography > li > .row,
+    .academic-talk-list .academic-result {
+      column-gap: var(--academic-list-column-gap);
     }
     .academic-bibliography.publications .bibliography .row > .abbr,
     .academic-result-venue {

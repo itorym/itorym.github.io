@@ -134,6 +134,34 @@
     box-sizing: border-box;
   }
 </style> <style>
+  :is(.academic-content, .cv) .academic-section {
+    margin: 0 0 3.25rem;
+  }
+  :is(.academic-content, .cv) .academic-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--academic-line);
+  }
+  :is(.academic-content, .cv) .academic-eyebrow {
+    margin: 0 0 0.4rem;
+    color: var(--academic-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  :is(.academic-content, .cv) .academic-section-heading :is(h2, h3) {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+</style> <style>
   /* Shared styling for the academic pages. */
   .academic-content {
     --academic-line: color-mix(in srgb, var(--global-text-color, #d4dce3) 16%, transparent);
@@ -149,33 +177,6 @@
     max-width: 44rem;
     opacity: 0.76;
     line-height: 1.75;
-  }
-  .academic-content .academic-section {
-    margin: 0 0 3.25rem;
-  }
-  .academic-content .academic-section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1.15rem;
-    border-bottom: 1px solid var(--academic-line);
-  }
-  .academic-content .academic-eyebrow {
-    margin: 0 0 0.4rem;
-    color: var(--academic-accent);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.4;
-  }
-  .academic-content .academic-section-heading h2 {
-    margin: 0;
-    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
   }
   .academic-content .academic-count {
     flex-shrink: 0;
