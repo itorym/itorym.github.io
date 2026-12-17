@@ -6,6 +6,7 @@
     initTheme();
   </script> <link rel="alternate" hreflang="en" href="https://itorym.github.io/"> <link rel="alternate" hreflang="x-default" href="https://itorym.github.io/"> <link rel="alternate" hreflang="ja" href="https://itorym.github.io/ja/"> <style>
       :root {
+        --academic-meta-color: color-mix(in srgb, var(--global-text-color) 78%, var(--global-bg-color));
         --academic-card-radius: 0.85rem;
         --academic-card-padding: 1.15rem 1.25rem;
         --academic-button-height: 2rem;
@@ -153,7 +154,7 @@
   }
   :is(.academic-content, .cv) .academic-eyebrow {
     margin: 0 0 0.4rem;
-    color: var(--academic-accent);
+    color: var(--academic-meta-color);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -161,8 +162,9 @@
   }
   :is(.academic-content, .cv) .academic-section-heading :is(h2, h3) {
     margin: 0;
+    color: var(--academic-accent);
     font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.015em;
     line-height: 1.35;
   }
@@ -179,7 +181,7 @@
   .academic-content .academic-lead {
     margin: 0 0 2rem;
     max-width: 44rem;
-    opacity: 0.76;
+    color: var(--academic-meta-color);
     line-height: 1.75;
   }
   .academic-content .academic-count {
@@ -188,7 +190,7 @@
     border-radius: 99px;
     padding: 0.25rem 0.6rem;
     font-size: 0.74rem;
-    opacity: 0.76;
+    color: var(--academic-meta-color);
   }
   /* Service cards and award timeline. */
   .academic-content .academic-grid {
@@ -218,7 +220,7 @@
   }
   .academic-content .academic-muted {
     font-size: 0.9rem;
-    opacity: 0.75;
+    color: var(--academic-meta-color);
   }
   .academic-content .academic-tag-list,
   .academic-content .academic-simple-list,
@@ -264,7 +266,7 @@
     font-weight: 600;
   }
   .academic-content .academic-role-list span {
-    opacity: 0.75;
+    color: var(--academic-meta-color);
   }
   .academic-content .academic-awards li {
     display: grid;
@@ -449,7 +451,7 @@
   }
   .academic-publications .academic-bibliography.publications div.award.hidden a {
     color: var(--academic-accent);
-    font-weight: 600;
+    font-weight: 400;
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--academic-accent) 45%, transparent);
     text-underline-offset: 0.2em;
@@ -464,7 +466,7 @@
   .academic-publications .academic-publication-note {
     display: block;
     margin-top: 0.25rem;
-    color: var(--global-text-color-light);
+    color: var(--academic-meta-color);
     font-size: 0.8rem;
     line-height: 1.6;
   }
@@ -485,10 +487,10 @@
     padding: 0.3rem 0.8rem;
     border: 1px solid color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 35%, transparent);
     border-radius: 99px;
-    background: color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 10%, var(--global-bg-color, #111820));
-    color: var(--global-text-color, #ecf0f4);
+    background: color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 5%, var(--global-bg-color, #111820));
+    color: var(--academic-accent);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.2;
     letter-spacing: 0.02em;
     text-decoration: none;
@@ -503,8 +505,8 @@
   .academic-result .links .btn:hover,
   .academic-result .links .btn:focus-visible {
     border-color: var(--academic-accent, var(--academic-cv-accent));
-    background: color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 20%, var(--global-bg-color, #111820));
-    color: var(--global-text-color, #ecf0f4);
+    background: color-mix(in srgb, var(--academic-accent, var(--academic-cv-accent)) 10%, var(--global-bg-color, #111820));
+    color: var(--academic-accent);
     text-decoration: none;
   }
   .academic-publications .academic-bibliography.publications .bibliography .links a.btn:focus-visible,
@@ -543,7 +545,7 @@
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.75;
-    color: color-mix(in srgb, var(--global-text-color) 90%, var(--global-bg-color));
+    color: var(--global-text-color);
     overflow-wrap: anywhere;
   }
   html:lang(ja) .academic-home .academic-profile-affiliation {
@@ -747,7 +749,7 @@
     text-decoration: underline;
   }
   .academic-news-timeline .academic-news-empty {
-    opacity: 0.75;
+    color: var(--academic-meta-color);
   }
   /* Quiet disclosure controls: neutral surface, separate count, and theme-color cues. */
   .academic-news-timeline .academic-news-more-control {
@@ -763,7 +765,7 @@
     border: 1px solid var(--news-line);
     border-radius: 99px;
     background: color-mix(in srgb, var(--global-text-color, #222) 3%, var(--global-bg-color, #fff));
-    color: color-mix(in srgb, var(--global-text-color, #222) 85%, var(--global-bg-color, #fff));
+    color: var(--academic-meta-color);
     font-family: inherit;
     font-size: 0.82rem;
     font-weight: 500;
@@ -805,7 +807,7 @@
     padding: 0.1rem 0.45rem;
     border-radius: 99px;
     background: color-mix(in srgb, var(--global-text-color, #222) 7%, transparent);
-    color: color-mix(in srgb, var(--global-text-color, #222) 75%, var(--global-bg-color, #fff));
+    color: var(--academic-meta-color);
     font-size: 0.72rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
