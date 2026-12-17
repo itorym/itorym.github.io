@@ -740,10 +740,18 @@
       transition: none;
     }
   }
-  @media (max-width: 719px) {
+  @media (width < 720px) {
     .academic-news-timeline .academic-news-entry {
-      grid-template-columns: 7.5rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.5rem 0.75rem;
+    }
+    .academic-news-timeline .academic-news-entry::after {
+      grid-column: 1 / -1;
+      left: 1rem;
+    }
+    .academic-news-timeline .academic-news-entry-category {
+      align-self: center;
+      text-align: end;
     }
     .academic-news-timeline .academic-news-entry-body {
       grid-column: 1 / -1;
